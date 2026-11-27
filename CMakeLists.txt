@@ -36,6 +36,12 @@ if (WIN32)
     target_link_libraries(apex_core PUBLIC ws2_32)
 endif()
 
+# Statically link MinGW runtime libraries (libwinpthread, libstdc++, libgcc)
+# to prevent Windows PATH DLL version conflicts (e.g. nanosleep64 mismatch).
+if (MINGW)
+    target_link_options(apex_core PUBLIC -static)
+endif()
+
 # Main Gateway executable
 add_executable(apex_edge src/main.cpp)
 target_link_libraries(apex_edge PRIVATE apex_core)
@@ -43,3 +49,4 @@ target_link_libraries(apex_edge PRIVATE apex_core)
 # Unit Testing
 enable_testing()
 add_subdirectory(tests)
+

@@ -16,11 +16,11 @@ void signal_handler(int) {
 
 void print_banner() {
     std::cout << "\033[36m"
-              << "   ___                             ______    __          \n"
-              << "  / _ | ___  ___ __ __ ___   ___  / __/ /__ / /____ _____ \n"
-              << " / __ |/ _ \\/ -_) \\ // -_) / -_) / _// / -_) __/ // / -_)\n"
-              << "/_/ |_/ .__/\\__//_\\_\\\\__/  \\__/ /___/_/\\__/\\__/\\_, /\\__/ \n"
-              << "     /_/                                      /___/       \n"
+              << R"(   ___                     ____     __           )" << "\n"
+              << R"(  / _ | ___  ___  __ __   / __/ ___/ / ___  ___  )" << "\n"
+              << R"( / __ |/ _ \/ -_) \ \ /  / _/  / _  / / _ \/ -_) )" << "\n"
+              << R"(/_/ |_/ .__/\__/  /_\_\ /___/  \_,_/  \_, /\__/  )" << "\n"
+              << R"(     /_/                             /___/       )" << "\n"
               << "\033[0m";
     std::cout << "\033[1;32m[ApexEdge]\033[0m High-Performance Edge IoT Telemetry & Anomaly Gateway\n";
     std::cout << "\033[90mEngine: Modern C++20 | Zero-Alloc SPSC Buffer | Welford Anomaly Detection\033[0m\n";
@@ -154,3 +154,4 @@ int main(int argc, char* argv[]) {
     std::cout << "ApexEdge Gateway stopped cleanly. All states persisted.\n";
     return 0;
 }
+
